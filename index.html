@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Home</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7fafa;
+            color: #222;
+        }
+        .navbar {
+            background: #028a54;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .hero {
+            text-align: center;
+            margin-top: 60px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #555;
+        }
+        .upload-box {
+            width: 60%;
+            margin: 40px auto;
+            padding: 40px;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            text-align: center;
+            background: white;
+        }
+        .btn {
+            padding: 12px 22px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .btn-upload {
+            background: #0a8c55;
+            color: white;
+        }
+        .btn-photo {
+            background: #0a8c55;
+            color: white;
+        }
+        .benefits-section {
+            background: #e8fff2;
+            padding: 50px 0;
+            margin-top: 40px;
+        }
+        .benefits-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .benefits {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            padding: 0 60px;
+        }
+        .benefit {
+            width: 30%;
+            text-align: center;
+        }
+        .benefit h3 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .benefit p {
+            color: #666;
+            line-height: 1.5;
+        }
+        .camera-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .camera-popup video {
+            width: 350px;
+            height: auto;
+            border-radius: 10px;
+            background: black;
+        }
+        .camera-popup-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        #captureBtn, #closeCamera {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+        #captureBtn {
+            background: #0a8c55;
+            color: white;
+        }
+        #closeCamera {
+            background: #b3b3b3;
+        }
+        .site-footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 20px 20px 20px;
+            font-family: Arial, sans-serif;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+        .footer-column h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #555;
+            padding-bottom: 5px;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: #ff9900;
+        }
+        .social-links a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #ff9900;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            border-top: 1px solid #555;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Demo team 22</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</div>
+<div class="hero">
+    <h1>Waste Classification</h1>
+    <p>Upload an image to identify and learn about proper waste disposal</p>
+</div>
+<div class="upload-box">
+    <div style="font-size:40px; color:#0a8c55;">⬆</div>
+    <p>Drag and drop your image here, or <a href="#" style="color:#0a8c55;">browse</a></p>
+    <button class="btn btn-upload">Upload Image</button>
+    <button class="btn btn-photo">Take Photo</button>
+</div>
+<input type="file" id="fileInput" accept="image/*" style="display:none;">
+<div id="cameraPopup" class="camera-popup" style="display:none;">
+    <div class="camera-popup-content">
+        <video id="cameraVideo" autoplay></video>
+        <button id="captureBtn">Capture</button>
+        <button id="closeCamera">Close</button>
+    </div>
+</div>
+<canvas id="photoCanvas" style="display:none;"></canvas>
+<img id="previewImage" style="max-width:300px; display:none; margin:20px auto;">
+<div class="benefits-section">
+    <div class="benefits-title">Why Proper Waste Classification Matters</div>
+    <div class="benefits">
+        <div class="benefit">
+            <h3>Environmental Impact</h3>
+            <p>Proper waste sorting reduces landfill usage and greenhouse gas emissions</p>
+        </div>
+        <div class="benefit">
+            <h3>Resource Conservation</h3>
+            <p>Recycling conserves natural resources and reduces energy consumption</p>
+        </div>
+        <div class="benefit">
+            <h3>Economic Benefits</h3>
+            <p>Efficient waste management creates jobs and reduces disposal costs</p>
+        </div>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p>Email: info@example.com</p>
+            <p>Phone: +84 123 456 789</p>
+            <p>Address: 123 Street, City, Vietnam</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </div>
+    <p class="footer-bottom">&copy; 2025 Your Company. All Rights Reserved.</p>
+</footer>
+<script src="js.js"></script>
+</body>
+</html>

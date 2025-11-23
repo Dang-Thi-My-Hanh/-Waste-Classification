@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact Us</title>
+    <style>
+        :root{
+            --bg:#f6f8f8;
+            --card:#ffffff;
+            --muted:#6b7280;
+            --accent:#0f9b5c;
+            --accent-dark:#0b7a47;
+            --soft-green:#e8fbf2;
+            --radius:10px;
+            --shadow: 0 6px 18px rgba(15,23,42,0.06);
+            --container-w:1100px;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background:var(--bg);
+            color:#0f172a;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+        .navbar {
+            background: #028a54;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .page {
+            max-width: var(--container-w);
+            margin: 48px auto;
+            padding: 28px;
+        }
+
+        .hero {
+            text-align:center;
+            margin-bottom:28px;
+        }
+        .hero h1{
+            margin:0;
+            font-size:40px;
+            letter-spacing:0.2px;
+        }
+        .hero p{
+            margin:12px 0 0;
+            color:var(--muted);
+            font-size:16px;
+        }
+        .grid {
+            display:grid;
+            grid-template-columns: 1fr 420px;
+            gap:28px;
+            align-items:start;
+        }
+        .card {
+            background:var(--card);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            padding:28px;
+        }
+        .card h2{
+            margin:0 0 18px;
+            font-size:22px;
+        }
+
+        label{
+            display:block;
+            font-size:14px;
+            margin:14px 0 6px;
+            color:#182026;
+            font-weight:600;
+        }
+        input[type="text"], input[type="email"], textarea{
+            width:100%;
+            padding:14px 16px;
+            border:1px solid #e6e9eb;
+            border-radius:8px;
+            font-size:14px;
+            color:#0b1220;
+            background:#fff;
+        }
+        textarea{
+            min-height:120px;
+            resize:vertical;
+        }
+
+        .btn-send{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            border:none;
+            background:var(--accent);
+            color:#fff;
+            padding:14px 22px;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:18px;
+            width:100%;
+        }
+        .btn-send svg{opacity:0.95}
+        .right {
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+        .info-card {
+            background:var(--card);
+            padding:22px;
+            border-radius:10px;
+            box-shadow:var(--shadow);
+        }
+        .info-card h3{
+            margin:0 0 14px;
+            font-size:20px;
+        }
+        .contact-row {
+            display:flex;
+            gap:12px;
+            align-items:flex-start;
+            margin:12px 0;
+            color:var(--muted);
+            font-size:15px;
+        }
+        .contact-row strong{display:block;color:#0b1220;font-weight:700}
+        .icon {
+            width:36px;
+            height:36px;
+            flex:0 0 36px;
+            display:inline-grid;
+            place-items:center;
+            border-radius:8px;
+            background:#f1faf6;
+            color:var(--accent);
+        }
+        .hours {
+            background:var(--soft-green);
+            padding:22px;
+            border-radius:10px;
+            box-shadow:var(--shadow);
+        }
+        .hours h3{margin:0 0 12px;font-size:20px}
+        .hours p{margin:8px 0;color:var(--muted)}
+        .muted { color:var(--muted); font-size:14px; margin-top:6px }
+        @media (max-width:1000px){
+            .grid { grid-template-columns: 1fr; }
+            .right { order:2 }
+            .card { order:1 }
+        }
+        .site-footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 20px 20px 20px;
+            font-family: Arial, sans-serif;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+        .footer-column h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #555;
+            padding-bottom: 5px;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: #ff9900;
+        }
+        .social-links a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #ff9900;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            border-top: 1px solid #555;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Demo team 22</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</div>
+<div class="page">
+    <div class="hero">
+        <h1>Contact Us</h1>
+        <p>Get in touch with our team for any questions or support.</p>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <h2>Send us a message</h2>
+            <form>
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Your name" />
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="your@email.com" />
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Your message"></textarea>
+                <button type="button" class="btn-send" onclick="alert('Message sent (demo)')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                        <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Send Message
+                </button>
+            </form>
+        </div>
+        <div class="right">
+            <div class="info-card">
+                <h3>Contact Information</h3>
+                <div class="contact-row">
+                    <div class="icon" aria-hidden>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 7.5L12 13L21 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Email</strong>
+                        <div class="muted">info@wasteclassifier.com</div>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="icon" aria-hidden>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 11.5A2.5 2.5 0 1 0 12 6.5a2.5 2.5 0 0 0 0 5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.5 10.5C19.5 16 12 21 12 21s-7.5-5-7.5-10.5A7.5 7.5 0 0 1 12 2a7.5 7.5 0 0 1 7.5 8.5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Address</strong>
+                        <div class="muted">8800 Viborg, Denmark</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hours">
+                <h3>Office Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 4:00 PM</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p>Email: info@example.com</p>
+            <p>Phone: +84 123 456 789</p>
+            <p>Address: 123 Street, City, Vietnam</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </div>
+    <p class="footer-bottom">&copy; 2025 Your Company. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
